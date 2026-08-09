@@ -41,22 +41,41 @@ ORDER BY enrollment_date DESC;
 -- Consultas — Corrección de datos
 -- ------------------------------------------------------------
 
--- INSERT del registro de inscripción faltante indicado en el brief (el nombre del estudiante, email, curso, fecha y valores iniciales están especificados en los comentarios del archivo edutrack.sql)
+-- 6. INSERT del registro de inscripción faltante indicado en el brief (el nombre del estudiante, email, curso, fecha y valores iniciales están especificados en los comentarios del archivo edutrack.sql)
+INSERT INTO enrollments (id, student_id, student_name, student_email, course_id, course_title, category, enrollment_date, completion_percentage, passed, monthly_fee_paid, instructor) VALUES
+(18,  3, 'Lucia Fernandes', 'lucia.fernandes@student.edutrack.com',    5, 'Advanced Python', 'Programming', '2025-04-01', 0, FALSE,  69.99, 'Carlos Vega');
+-- Select para mostrar que se insertó:
+SELECT student_id, student_name, enrollment_date FROM enrollments
+WHERE id = 18;
 
--- UPDATE de todas las inscripciones donde instructor sea NULL — asignar el valor por defecto 'Pending assignment'
+-- 7. UPDATE de todas las inscripciones donde instructor sea NULL — asignar el valor por defecto 'Pending assignment'
+UPDATE enrollments
+SET instructor = 'Pending assignment' 
+WHERE instructor IS NULL;
+-- listar los modificados para revisar que se hizo
+SELECT student_id, student_name, enrollment_date, instructor FROM enrollments
+WHERE instructor LIKE 'Pending assignment' ;
 
--- DELETE de todas las inscripciones ligadas a las cuentas de prueba importadas (@test.com) — confirmar las filas afectadas con un SELECT previo
-
+-- 8. DELETE de todas las inscripciones ligadas a las cuentas de prueba importadas (@test.com) — confirmar las filas afectadas con un SELECT previo
+-- Verificación previa de los seleccionados
+SELECT student_id, student_name, student_email FROM enrollments
+WHERE student_email LIKE '%test.com';
+-- Instrucción para eliminarlos:
+DELETE FROM enrollments
+WHERE student_email LIKE '%test.com';
+-- verificar que se eliminaron
+SELECT student_id, student_name, student_email FROM enrollments
+WHERE student_email LIKE '%test.com';
 
 -- ------------------------------------------------------------
 -- Consultas — Agregación e informe
 -- ------------------------------------------------------------
 
--- Contar el número de inscripciones agrupado por category
+-- 9. Contar el número de inscripciones agrupado por category
 
--- Calcular el promedio de completion_percentage agrupado por course_title, ordenado de menor a mayor
+-- 10. Calcular el promedio de completion_percentage agrupado por course_title, ordenado de menor a mayor
 
--- Mostrar únicamente los cursos con más de 3 inscripciones (usar HAVING)
+-- 11. Mostrar únicamente los cursos con más de 3 inscripciones (usar HAVING)
 
--- Calcular los ingresos totales (SUM de monthly_fee_paid) agrupados por category, ordenados de mayor a menor
+-- 12. Calcular los ingresos totales (SUM de monthly_fee_paid) agrupados por category, ordenados de mayor a menor
 

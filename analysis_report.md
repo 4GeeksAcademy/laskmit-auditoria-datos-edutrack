@@ -63,21 +63,39 @@ Nota: realmente no hay ninguna inscripción desde agosto 2025 a la fecha.
 ## Consultas — Corrección de datos
 
 
-### INSERT del registro de inscripción faltante indicado en el brief (el nombre del estudiante, email, curso, fecha y valores iniciales están especificados en los comentarios del archivo edutrack.sql)
+### 6. INSERT del registro de inscripción faltante indicado en el brief (el nombre del estudiante, email, curso, fecha y valores iniciales están especificados en los comentarios del archivo edutrack.sql)
+**Resultado del INSERT:**
+Success. No rows returned
+**Resultado del Select:**
+| student_id | student_name    | enrollment_date |
+| ---------- | --------------- | --------------- |
+| 3          | Lucia Fernandes | 2025-04-01      |
 
-### UPDATE de todas las inscripciones donde instructor sea NULL — asignar el valor por defecto 'Pending assignment'
 
-### DELETE de todas las inscripciones ligadas a las cuentas de prueba importadas (@test.com) — confirmar las filas afectadas con un SELECT previo
+### 7. UPDATE de todas las inscripciones donde instructor sea NULL — asignar el valor por defecto 'Pending assignment'
+**Resultado del Select luego de la modificación:**
+| student_id | student_name  | enrollment_date | instructor         |
+| ---------- | ------------- | --------------- | ------------------ |
+| 5          | Yuki Nakamura | 2024-10-11      | Pending assignment |
+| 6          | Pierre Dubois | 2024-11-05      | Pending assignment |
+### 8. DELETE de todas las inscripciones ligadas a las cuentas de prueba importadas (@test.com) — confirmar las filas afectadas con un SELECT previo
+**Verificación previa seleccionados:**
+| student_id | student_name | student_email         |
+| ---------- | ------------ | --------------------- |
+| 8          | James Miller | james.miller@test.com |
+| 9          | Alex Chen    | alex.chen@test.com    |
+**Verificación posterior**
+No sale ninguna fila en el resultado.
 
 
 ## Consultas — Agregación e informe
 
 
-### Contar el número de inscripciones agrupado por category
+### 9. Contar el número de inscripciones agrupado por category
 
-### Calcular el promedio de completion_percentage agrupado por course_title, ordenado de menor a mayor
+### 10. Calcular el promedio de completion_percentage agrupado por course_title, ordenado de menor a mayor
 
-### Mostrar únicamente los cursos con más de 3 inscripciones (usar HAVING)
+### 11. Mostrar únicamente los cursos con más de 3 inscripciones (usar HAVING)
 
-### Calcular los ingresos totales (SUM de monthly_fee_paid) agrupados por category, ordenados de mayor a menor
+### 12. Calcular los ingresos totales (SUM de monthly_fee_paid) agrupados por category, ordenados de mayor a menor
 
