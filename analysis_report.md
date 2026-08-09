@@ -92,10 +92,35 @@ No sale ninguna fila en el resultado.
 
 
 ### 9. Contar el número de inscripciones agrupado por category
+| category    | cant_inscripciones |
+| ----------- | ------------------ |
+| Marketing   | 2                  |
+| Programming | 7                  |
+| Design      | 4                  |
+| Data        | 3                  |
 
 ### 10. Calcular el promedio de completion_percentage agrupado por course_title, ordenado de menor a mayor
+NOTA:  Nótese que esto se está ejecutando luego de las dos eliminaciones de los test.com
+
+| course_title           | promedio_porc_completado |
+| ---------------------- | ------------------------ |
+| UI/UX Fundamentals     | 0.00000000000000000000   |
+| Web Design Basics      | 32.5000000000000000      |
+| Digital Marketing 101  | 36.5000000000000000      |
+| Advanced Python        | 45.0000000000000000      |
+| Data Analysis with SQL | 47.6666666666666667      |
+| Intro to Python        | 80.0000000000000000      |
 
 ### 11. Mostrar únicamente los cursos con más de 3 inscripciones (usar HAVING)
+| course_title    | cant_inscripciones |
+| --------------- | ------------------ |
+| Intro to Python | 4                  |
+
 
 ### 12. Calcular los ingresos totales (SUM de monthly_fee_paid) agrupados por category, ordenados de mayor a menor
-
+| category    | ingresos_totales |
+| ----------- | ---------------- |
+| Programming | 409.93           |
+| Data        | 179.97           |
+| Design      | 169.96           |
+| Marketing   | 59.98            |

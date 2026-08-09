@@ -72,10 +72,25 @@ WHERE student_email LIKE '%test.com';
 -- ------------------------------------------------------------
 
 -- 9. Contar el número de inscripciones agrupado por category
+SELECT category, COUNT(*) AS Cant_Inscripciones
+FROM enrollments
+GROUP BY category;
 
 -- 10. Calcular el promedio de completion_percentage agrupado por course_title, ordenado de menor a mayor
+SELECT course_title, AVG(completion_percentage) AS Promedio_porc_completado
+FROM enrollments
+GROUP BY course_title
+ORDER BY Promedio_porc_completado;
 
 -- 11. Mostrar únicamente los cursos con más de 3 inscripciones (usar HAVING)
+SELECT course_title, COUNT(*) AS Cant_inscripciones
+FROM enrollments
+GROUP BY course_title
+HAVING COUNT(*) > 3;
 
 -- 12. Calcular los ingresos totales (SUM de monthly_fee_paid) agrupados por category, ordenados de mayor a menor
+SELECT category, SUM(monthly_fee_paid) AS Ingresos_totales
+FROM enrollments
+GROUP BY category
+ORDER BY Ingresos_totales DESC;
 
