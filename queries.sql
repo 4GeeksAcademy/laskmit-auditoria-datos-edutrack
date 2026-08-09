@@ -9,20 +9,33 @@ SELECT * FROM enrollments LIMIT 5;
 -- ------------------------------------------------------------
 -- Consultas — Lectura y filtrado
 -- ------------------------------------------------------------
--- Listar todas las inscripciones del curso 'Intro to Python', mostrando nombre del estudiante, email y porcentaje de completado
+-- 1. Listar todas las inscripciones del curso 'Intro to Python', mostrando nombre del estudiante, email y porcentaje de completado
+SELECT student_name, student_email, completion_percentage FROM enrollments
+WHERE course_title LIKE 'Intro to Python';
 
+SELECT * FROM enrollments 
+WHERE completion_percentage < 10;
 
--- Obtener todas las inscripciones donde completion_percentage sea menor que 10 — estos son posibles abandonos
+-- 3. Encontrar todas las inscripciones donde el campo instructor sea NULL
+SELECT * FROM enrollments 
+WHERE instructor IS NULL;
 
+-- 4. Listar los 5 estudiantes con mayor completion_percentage que todavía no han aprobado (passed = false)
+SELECT * FROM enrollments 
+WHERE PASSED IS false
+order by completion_percentage desc
+LIMIT 5;
 
--- Encontrar todas las inscripciones donde el campo instructor sea NULL
-
-
--- Listar los 5 estudiantes con mayor completion_percentage que todavía no han aprobado (passed = false)
-
-
--- Mostrar todas las inscripciones creadas en el último año, ordenadas por enrollment_date descendente
-
+-- 5. Mostrar todas las inscripciones creadas en el último año, ordenadas por enrollment_date descendente
+-- Query para el último año (o sea: desde agosto 2025)
+SELECT * FROM enrollments 
+WHERE enrollment_date >= (CURRENT_DATE - INTERVAL '1 year')
+ORDER BY enrollment_date DESC;
+-- Query para el año 2025:
+SELECT * FROM enrollments 
+WHERE enrollment_date >= '2025-01-01' 
+  AND enrollment_date <= '2025-12-31'
+ORDER BY enrollment_date DESC;
 
 -- ------------------------------------------------------------
 -- Consultas — Corrección de datos
