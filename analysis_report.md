@@ -2,6 +2,8 @@
 
 ## Consulta 0 - probar la importación
 
+**Tabla enrollments (primeros 5):**
+
 | id | student_id | student_name    | student_email                        | course_id | course_title           | category    | enrollment_date | completion_percentage | passed | monthly_fee_paid | instructor  |
 | -- | ---------- | --------------- | ------------------------------------ | --------- | ---------------------- | ----------- | --------------- | --------------------- | ------ | ---------------- | ----------- |
 | 1  | 1          | Emily Watson    | emily.watson@student.edutrack.com    | 1         | Intro to Python        | Programming | 2024-03-10      | 85                    | true   | 49.99            | Marta López |
@@ -10,6 +12,32 @@
 | 4  | 2          | Klaus Weber     | klaus.weber@student.edutrack.com     | 3         | Data Analysis with SQL | Data        | 2024-05-01      | 78                    | true   | 59.99            | Marta López |
 | 5  | 3          | Lucia Fernandes | lucia.fernandes@student.edutrack.com | 2         | Web Design Basics      | Design      | 2024-06-20      | 5                     | false  | 39.99            | Carlos Vega |
 
+**Tabla students:**
+
+| id | name            | email                                | signup_date |
+| -- | --------------- | ------------------------------------ | ----------- |
+| 1  | Emily Watson    | emily.watson@student.edutrack.com    | 2024-01-15  |
+| 2  | Klaus Weber     | klaus.weber@student.edutrack.com     | 2024-01-20  |
+| 3  | Lucia Fernandes | lucia.fernandes@student.edutrack.com | 2024-02-03  |
+| 4  | Marco Rossi     | marco.rossi@student.edutrack.com     | 2024-02-10  |
+| 5  | Yuki Nakamura   | yuki.nakamura@student.edutrack.com   | 2024-03-05  |
+| 6  | Pierre Dubois   | pierre.dubois@student.edutrack.com   | 2024-03-18  |
+| 7  | Priya Sharma    | priya.sharma@student.edutrack.com    | 2024-04-01  |
+| 8  | James Miller    | james.miller@test.com                | 2024-04-12  |
+| 9  | Alex Chen       | alex.chen@test.com                   | 2024-04-12  |
+| 10 | Hans Schneider  | hans.schneider@student.edutrack.com  | 2024-05-07  |
+
+**Tabla Courses:**
+
+| id | title                  | category    | instructor_name | monthly_fee |
+| -- | ---------------------- | ----------- | --------------- | ----------- |
+| 1  | Intro to Python        | Programming | Marta López     | 49.99       |
+| 2  | Web Design Basics      | Design      | Carlos Vega     | 39.99       |
+| 3  | Data Analysis with SQL | Data        | Marta López     | 59.99       |
+| 4  | Digital Marketing 101  | Marketing   | Lucia Prades    | 29.99       |
+| 5  | Advanced Python        | Programming | Carlos Vega     | 69.99       |
+| 6  | UI/UX Fundamentals     | Design      | null            | 44.99       |
+| 7  | Email Campaigns        | Marketing   | Lucia Prades    | 19.99       |
 
 ## Consultas — Lectura y filtrado
 

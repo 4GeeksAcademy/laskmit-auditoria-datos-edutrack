@@ -5,6 +5,8 @@
 -- Consulta 0 para probar la importacion en supabase
 -- ------------------------------------------------------------
 SELECT * FROM enrollments LIMIT 5;
+SELECT * FROM students;
+SELECT * FROM courses;
 
 -- ------------------------------------------------------------
 -- Consultas — Lectura y filtrado
